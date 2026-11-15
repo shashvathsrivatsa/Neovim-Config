@@ -3,8 +3,6 @@ local lsp = require("lsp-zero")
 lsp.preset("recommended")
 
 lsp.ensure_installed({
-    'ts_ls',
-    'rust_analyzer',
 })
 
 -- Fix Undefined global 'vim'
@@ -28,12 +26,7 @@ lsp.setup_nvim_cmp({
 
 lsp.set_preferences({
     suggest_lsp_servers = true,
-    sign_icons = {
-        error = 'ⓧ',
-        warn = '⚠︎',
-        hint = '➜',
-        info = 'ⓘ'
-    }
+    sign_icons = {}
 })
 
 lsp.on_attach(function(client, bufnr)
@@ -53,7 +46,29 @@ end)
 
 lsp.setup()
 
+require('lspconfig').rust_analyzer.setup({
+    cmd = { vim.fn.expand("~/.local/share/nvim/mason/bin/rust-analyzer") },
+    settings = {
+        ["rust-analyzer"] = {
+            cargo = {
+                sysroot = vim.fn.expand("~/.rustup/toolchains/stable-x86_64-apple-darwin"),
+                sysrootSrc = vim.fn.expand("~/.rustup/toolchains/stable-x86_64-apple-darwin/lib/rustlib/src/rust/library"),
+                extraEnv = {
+                    PATH = vim.fn.expand("~/.cargo/bin") .. ":/opt/local/bin:/usr/local/bin:/usr/bin:/bin",
+                    RUSTC = vim.fn.expand("~/.cargo/bin/rustc"),
+                    CARGO = vim.fn.expand("~/.cargo/bin/cargo"),
+                },
+            },
+            procMacro = {
+                enable = true,
+                server = vim.fn.expand("~/.local/share/nvim/mason/bin/rust-analyzer"),
+            },
+        }
+    }
+})
+
 vim.diagnostic.config({
-    virtual_text = true
+    virtual_text = true,
+    -- underline = false,
 })
 

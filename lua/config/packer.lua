@@ -31,14 +31,12 @@ require("packer").startup(function(use)
     })
 
     --- Tree Sitter --------------------------------------------------------------------------------------------------------------
-    use ("nvim-treesitter/nvim-treesitter", {run = ":TSUpdate"})
+    use ({"nvim-treesitter/nvim-treesitter", tag = "v0.9.3", run = ":TSUpdate"})
 
     --- Theme --------------------------------------------------------------------------------------------------------------------
     use ({
         "folke/tokyonight.nvim",
-        as = "tokyonight",
         config = function()
-            vim.cmd ("colorscheme tokyonight")
             vim.cmd("highlight Visual guibg=#3d3d3d")   -- Change selection color
             vim.api.nvim_command("highlight StatusLine guibg=none ctermbg=none")  -- Removes bottom row background
         end
@@ -101,15 +99,6 @@ require("packer").startup(function(use)
         end
     })
 
-    use ({
-        "folke/flash.nvim",
-        config = function()
-            require("flash").setup()
-        end
-    })
-
-
-
     use ("tpope/vim-commentary")
     use ("tpope/vim-fugitive")
     use ("mg979/vim-visual-multi")
@@ -141,18 +130,10 @@ require("packer").startup(function(use)
         end
     })
 
-    use ({
-        "OXY2DEV/markview.nvim",
-        config = function()
-            require("markview").setup()
-        end
-    })
-
     --- Boring but necessary -----------------------------------------------------------------------------------------------------
 
     use ("christoomey/vim-tmux-navigator")
     use ("907th/vim-auto-save")
-
 
 end)
 

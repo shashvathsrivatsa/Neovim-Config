@@ -1,5 +1,5 @@
 function ColorMyPencils(color)
-    color = color or 'andromeda'
+    color = color or 'tokyonight'
     vim.cmd('colorscheme ' .. color)
 
     -- Remove background color for Normal and NormalFloat
@@ -12,7 +12,13 @@ function ColorMyPencils(color)
 
     -- Optional: Remove background color for end-of-buffer '~' characters
     vim.api.nvim_set_hl(0, 'EndOfBuffer', { bg = 'none' })
+
+    -- Remove unused code being grayed out
+    vim.api.nvim_set_hl(0, "DiagnosticUnnecessary", { fg = "none" })
 end
+
+vim.api.nvim_set_hl(0, "DiagnosticUnnecessary", { fg = "none" })
+vim.api.nvim_set_hl(0, "@lsp.mod.unsafe.rust", { fg = "#ff0000" })
 
 -- vim.api.nvim_set_hl(0, 'CursorLineNr', { fg = '#749AB7', bg = 'none', bold = false })
 
