@@ -61,6 +61,10 @@ vim.api.nvim_set_keymap('n', '<C-B>', '<C-A>', { noremap = true })	-- Increment
 --  SEARCHING  --
 vim.keymap.set("n", "<leader>w", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])    -- Replaces current word over entire file
 
+--  NAVIGATION  --
+vim.keymap.set('n', '<C-o>', '<C-i>')
+vim.keymap.set('n', '<C-i>', '<C-o>')
+
 --  FILES  --
 vim.api.nvim_set_keymap('n', '<F5>', ':let @+=expand(\'%:p\')<CR>', {noremap = true, silent = true})    -- Copy file path to clipboard
 vim.keymap.set('n', '<leader>r', ':e!<CR>')    -- Reload file

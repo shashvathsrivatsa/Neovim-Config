@@ -29,7 +29,7 @@ lsp.set_preferences({
     sign_icons = {}
 })
 
-lsp.on_attach(function(client, bufnr)
+local function my_on_attach(client, bufnr)
     local opts = {buffer = bufnr, remap = false}
 
     vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
@@ -42,11 +42,19 @@ lsp.on_attach(function(client, bufnr)
     vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end, opts)
     vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end, opts)
     vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
-end)
+end
+
+lsp.on_attach(my_on_attach)
 
 lsp.setup()
 
+require('lspconfig').clangd.setup({
+    on_attach = my_on_attach,
+    cmd = { "/opt/local/libexec/llvm-17/bin/clangd" },
+})
+
 require('lspconfig').rust_analyzer.setup({
+    on_attach = my_on_attach,
     cmd = { vim.fn.expand("~/.local/share/nvim/mason/bin/rust-analyzer") },
     settings = {
         ["rust-analyzer"] = {
