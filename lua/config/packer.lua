@@ -100,11 +100,29 @@ require("packer").startup(function(use)
         end
     })
 
+    use ({
+        "hat0uma/csvview.nvim",
+
+        -- Making everything is left-align
+        run = function()
+            local path = vim.fn.stdpath("data") .. "/site/pack/packer/start/csvview.nvim/lua/csvview/view.lua"
+            local f = io.open(path, "r")
+            local content = f:read("*a")
+            f:close()
+            content = content:gsub(
+                "local after = right%s+if seg%.is_number ~= 0 then.-else%s+after = after %+ alignment%s+end",
+                "local after = right + alignment"
+            )
+            f = io.open(path, "w")
+            f:write(content)
+            f:close()
+        end,
+    })
+
     use ("tpope/vim-commentary")
     use ("tpope/vim-fugitive")
     use ("mg979/vim-visual-multi")
     use ("github/copilot.vim")
-    use ("hat0uma/csvview.nvim")
 
     --- Aesthetics ---------------------------------------------------------------------------------------------------------------
 
