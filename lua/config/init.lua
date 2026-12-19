@@ -123,9 +123,9 @@ require('tokyonight').setup {
         -- colors.bg_statusline = "#0D1424"
         -- colors.bg_float = "#0D1424"
 
-        for key, value in pairs(colors) do
-            print(key, value)
-        end
+        -- for key, value in pairs(colors) do
+        --     print(key, value)
+        -- end
     end
 }
 
