@@ -48,7 +48,7 @@ vim.keymap.set('n', '<M-=>', '5<C-e>')	-- Scroll down
 
 --  FORMATTING  --
 vim.keymap.set('n', '<leader>d', 'dbs')		-- Delete previous word (including the current character)
-vim.keymap.set('n', '<leader>f', '=ip') 	-- Formats current paragraph
+vim.keymap.set('n', '<leader>f', 'mm=ip`m') 	-- Formats current paragraph
 vim.keymap.set('n', '<leader>F', 'mtggVG=`tzz')	-- Formats entire document (and retains the current cursor position)
 vim.keymap.set('n', '<leader>cc', '_f;lD')    -- Deletes comment at the end of the line
 vim.api.nvim_set_keymap('i', '<C-i>', '<C-w>', {noremap = true})
@@ -64,6 +64,10 @@ vim.keymap.set("n", "<leader>w", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 --  NAVIGATION  --
 vim.keymap.set('n', '<C-o>', '<C-i>')
 vim.keymap.set('n', '<C-i>', '<C-o>')
+vim.keymap.set('i', '<M-l>', '<Right>')
+vim.keymap.set('i', '<M-h>', '<Left>')
+vim.keymap.set('i', '<M-k>', '<Up>')
+vim.keymap.set('i', '<M-j>', '<Down>')
 
 --  FILES  --
 vim.api.nvim_set_keymap('n', '<F5>', ':let @+=expand(\'%:p\')<CR>', {noremap = true, silent = true})    -- Copy file path to clipboard

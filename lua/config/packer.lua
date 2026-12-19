@@ -39,6 +39,7 @@ require("packer").startup(function(use)
         config = function()
             vim.cmd("highlight Visual guibg=#3d3d3d")   -- Change selection color
             vim.api.nvim_command("highlight StatusLine guibg=none ctermbg=none")  -- Removes bottom row background
+            vim.cmd('colorscheme tokyonight')
         end
     })
 
@@ -103,6 +104,7 @@ require("packer").startup(function(use)
     use ("tpope/vim-fugitive")
     use ("mg979/vim-visual-multi")
     use ("github/copilot.vim")
+    use ("hat0uma/csvview.nvim")
 
     --- Aesthetics ---------------------------------------------------------------------------------------------------------------
 

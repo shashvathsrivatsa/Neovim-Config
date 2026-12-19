@@ -11,7 +11,7 @@ lsp.nvim_workspace()
 local cmp = require('cmp')
 local cmp_select = {behavior = cmp.SelectBehavior.Select}
 local cmp_mappings = lsp.defaults.cmp_mappings({
-    ['<C-p>'] = cmp.mapping.select_prev_item(cmp_select),
+    ['<C-b>'] = cmp.mapping.select_prev_item(cmp_select),
     ['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
     -- ['<Tab>'] = cmp.mapping.confirm({ select = true }),
     ["<C-Space>"] = cmp.mapping.complete(),
@@ -55,7 +55,17 @@ require('lspconfig').clangd.setup({
 
 require('lspconfig').rust_analyzer.setup({
     on_attach = my_on_attach,
-    cmd = { vim.fn.expand("~/.local/share/nvim/mason/bin/rust-analyzer") },
+    cmd = { vim.fn.expand("~/.rustup/toolchains/stable-x86_64-apple-darwin/bin/rust-analyzer") },
+    handlers = {
+        ["textDocument/publishDiagnostics"] = function(err, result, ctx, config)
+            if result and result.diagnostics then
+                result.diagnostics = vim.tbl_filter(function(d)
+                    return not (d.message and d.message:find("proc%-macro"))
+                end, result.diagnostics)
+            end
+            vim.lsp.handlers["textDocument/publishDiagnostics"](err, result, ctx, config)
+        end,
+    },
     settings = {
         ["rust-analyzer"] = {
             cargo = {
@@ -68,8 +78,10 @@ require('lspconfig').rust_analyzer.setup({
                 },
             },
             procMacro = {
-                enable = true,
-                server = vim.fn.expand("~/.local/share/nvim/mason/bin/rust-analyzer"),
+                enable = false,
+            },
+            diagnostics = {
+                disabled = { "unresolved-proc-macro" },
             },
         }
     }
@@ -79,4 +91,19 @@ vim.diagnostic.config({
     virtual_text = true,
     -- underline = false,
 })
+
+-- Suppress proc-macro diagnostics (Catalina can't run newer proc-macro server)
+local function wrap_handler(name)
+    local h = vim.diagnostic.handlers[name]
+    local orig_show = h.show
+    h.show = function(ns, bufnr, diagnostics, opts)
+        diagnostics = vim.tbl_filter(function(d)
+            return not (d.message and d.message:find("proc%-macro"))
+        end, diagnostics)
+        orig_show(ns, bufnr, diagnostics, opts)
+    end
+end
+wrap_handler("virtual_text")
+wrap_handler("underline")
+wrap_handler("signs")
 
