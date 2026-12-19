@@ -4,16 +4,12 @@ vim.g.mapleader = " "
 --  BASICS  --
 vim.keymap.set('n', '<leader>pv', vim.cmd.Ex)	-- Netrw
 vim.keymap.set('x', '<leader>pv', vim.cmd.Ex)	-- Netrw
-vim.api.nvim_set_keymap('n', '<leader>v', ':NvimTreeToggle<CR>', {noremap = true, silent = true})  -- Nvim Tree
-vim.api.nvim_set_keymap('x', '<leader>v', ':NvimTreeToggle<CR>', {noremap = true, silent = true})  -- Nvim Tree
 
 vim.keymap.set('n', '<leader>a', 'ggVG')	-- Select all
 vim.keymap.set('x', '<leader>y', '"+y')		-- Copy to clipboard
 vim.keymap.set('x', '<leader>x', '"+d')		-- Cut to clipboard
 
 vim.keymap.set('x', '<leader>p', '"_dP')    -- Pastes over while retaining current register
-
-vim.api.nvim_set_keymap('n', '<leader>r', ':PackerSync<CR>', {noremap = true})	-- Packer Sync
 
 vim.api.nvim_set_keymap('i', '<Tab>', '    ', { noremap = true, silent = true })
 
